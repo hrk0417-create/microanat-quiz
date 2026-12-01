@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microanat Quiz</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Microanat Quiz</h1>
+
+    <div class="mode-buttons">
+        <button onclick="setMode('jp-en')">
+            日→英
+        </button>
+
+        <button onclick="setMode('en-jp')">
+            英→日
+        </button>
+
+        <button onclick="setMode('random')">
+            ランダム
+        </button>
+    </div>
+
+    <h2 id="modeDisplay">
+        ランダムモード
+    </h2>
+
+    <div id="question">
+        問題表示
+    </div>
+
+    <input
+        type="text"
+        id="answer"
+        placeholder="解答を入力">
+
+    <br><br>
+
+    <button onclick="checkAnswer()">
+        判定
+    </button>
+
+    <p id="result"></p>
+
+    <hr>
+
+    <p>
+        正解数:
+        <span id="correctCount">0</span>
+    </p>
+
+    <p>
+        不正解数:
+        <span id="wrongCount">0</span>
+    </p>
+
+    <p>
+        正答率:
+        <span id="accuracy">0</span>%
+    </p>
+
+    <script src="words.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
