@@ -9,62 +9,40 @@
 </head>
 <body>
 
-    <h1>Microanat Quiz</h1>
+<h1>Microanat Quiz</h1>
 
-    <div class="mode-buttons">
-        <button onclick="setMode('jp-en')">
-            日→英
-        </button>
+<div>
+    <button onclick="setMode('jp-en')">日→英</button>
+    <button onclick="setMode('en-jp')">英→日</button>
+    <button onclick="setMode('random')">ランダム</button>
+    <button onclick="togglePartyMode()">ドパミン</button>
+</div>
 
-        <button onclick="setMode('en-jp')">
-            英→日
-        </button>
+<h2 id="modeDisplay">ランダムモード</h2>
 
-        <button onclick="setMode('random')">
-            ランダム
-        </button>
-    </div>
+<div id="question"></div>
 
-    <h2 id="modeDisplay">
-        ランダムモード
-    </h2>
+<input
+type="text"
+id="answer"
+placeholder="解答を入力">
 
-    <div id="question">
-        問題表示
-    </div>
+<br><br>
 
-    <input
-        type="text"
-        id="answer"
-        placeholder="解答を入力">
+<button onclick="checkAnswer()">
+判定
+</button>
 
-    <br><br>
+<p id="result"></p>
 
-    <button onclick="checkAnswer()">
-        判定
-    </button>
+<hr>
 
-    <p id="result"></p>
+<p>正解数: <span id="correctCount">0</span></p>
+<p>不正解数: <span id="wrongCount">0</span></p>
+<p>正答率: <span id="accuracy">0</span>%</p>
 
-    <hr>
-
-    <p>
-        正解数:
-        <span id="correctCount">0</span>
-    </p>
-
-    <p>
-        不正解数:
-        <span id="wrongCount">0</span>
-    </p>
-
-    <p>
-        正答率:
-        <span id="accuracy">0</span>%
-    </p>
-
-    <script src="words.js"></script>
-    <script src="script.js"></script>
+<script src="words.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>
