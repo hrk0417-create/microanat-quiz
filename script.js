@@ -97,3 +97,162 @@ function checkAnswer(){
     if(waitingNext){
 
         waitingNext = false;
+
+        nextQuestion();
+
+        return;
+    }
+
+    const userAnswer =
+        document.getElementById("answer")
+        .value
+        .trim()
+        .toLowerCase();
+
+    let correctAnswer;
+
+    if(currentDirection==="jp-en"){
+
+        correctAnswer =
+            currentWord.en.toLowerCase();
+
+    }else{
+
+        correctAnswer =
+            currentWord.jp.toLowerCase();
+    }
+
+    if(userAnswer===correctAnswer){
+
+        correctCount++;
+
+        if(partyMode){
+
+            document.getElementById("result")
+            .textContent =
+            "🎰 FEVER!! 🎰 Enterで次へ";
+
+            jackpotEffect();
+
+        }else{
+
+            document.getElementById("result")
+            .textContent =
+            "✅ 正解！ Enterで次へ";
+        }
+
+    }else{
+
+        wrongCount++;
+
+        if(reviewMode){
+
+            reviewQueue.push({
+                word: currentWord,
+                showAt: questionCount + 5
+            });
+
+        }
+
+        document.getElementById("result")
+        .textContent =
+        "❌ 正答: "
+        +
+        (
+            currentDirection==="jp-en"
+            ? currentWord.en
+            : currentWord.jp
+        )
+        +
+        (
+            reviewMode
+            ? " （5問後に再出題）"
+            : ""
+        )
+        +
+        " Enterで次へ";
+    }
+
+    updateStats();
+
+    waitingNext = true;
+}
+
+function updateStats(){
+
+    document.getElementById("correctCount")
+    .textContent=correctCount;
+
+    document.getElementById("wrongCount")
+    .textContent=wrongCount;
+
+    const total =
+        correctCount + wrongCount;
+
+    const accuracy =
+        total===0
+        ? 0
+        : Math.round(
+            correctCount /
+            total *
+            100
+        );
+
+    document.getElementById("accuracy")
+    .textContent=accuracy;
+}
+
+function togglePartyMode(){
+
+    partyMode = !partyMode;
+
+    if(partyMode){
+
+        alert("🎰 FEVER MODE ON!");
+
+    }else{
+
+        alert("通常モード");
+    }
+}
+
+function toggleReviewMode(){
+
+    reviewMode = !reviewMode;
+
+    if(reviewMode){
+
+        alert("🧠 5問後復習 ON");
+
+    }else{
+
+        alert("🧠 5問後復習 OFF");
+
+        reviewQueue = [];
+    }
+}
+
+function jackpotEffect(){
+
+    document.body.classList.add("rainbow");
+
+    setTimeout(() => {
+
+        document.body.classList.remove(
+            "rainbow"
+        );
+
+    },1500);
+}
+
+document
+.getElementById("answer")
+.addEventListener("keydown",function(event){
+
+    if(event.key==="Enter"){
+
+        checkAnswer();
+    }
+});
+
+nextQuestion();
