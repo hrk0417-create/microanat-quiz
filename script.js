@@ -1,6 +1,12 @@
 let mode = "random";
 let partyMode = false;
 
+let reviewMode = false;
+let reviewQueue = [];
+
+let waitingNext = false;
+let questionCount = 0;
+
 let currentWord;
 let currentDirection;
 
@@ -31,10 +37,27 @@ function setMode(newMode){
 
 function nextQuestion(){
 
-    const randomIndex =
-        Math.floor(Math.random()*words.length);
+    questionCount++;
 
-    currentWord = words[randomIndex];
+    if(
+        reviewMode &&
+        reviewQueue.length > 0 &&
+        reviewQueue[0].showAt <= questionCount
+    ){
+
+        currentWord =
+            reviewQueue.shift().word;
+
+    }else{
+
+        const randomIndex =
+            Math.floor(
+                Math.random() * words.length
+            );
+
+        currentWord =
+            words[randomIndex];
+    }
 
     if(mode==="jp-en"){
 
@@ -46,10 +69,10 @@ function nextQuestion(){
 
     }else{
 
-        currentDirection=
-            Math.random()<0.5 ?
-            "jp-en" :
-            "en-jp";
+        currentDirection =
+            Math.random() < 0.5
+            ? "jp-en"
+            : "en-jp";
     }
 
     if(currentDirection==="jp-en"){
@@ -71,104 +94,6 @@ function nextQuestion(){
 
 function checkAnswer(){
 
-    const userAnswer=
-        document.getElementById("answer")
-        .value
-        .trim()
-        .toLowerCase();
+    if(waitingNext){
 
-    let correctAnswer;
-
-    if(currentDirection==="jp-en"){
-        correctAnswer=currentWord.en.toLowerCase();
-    }else{
-        correctAnswer=currentWord.jp.toLowerCase();
-    }
-
-    if(userAnswer===correctAnswer){
-
-        correctCount++;
-
-        if(partyMode){
-
-            document.getElementById("result")
-            .textContent="FEVER";
-
-            jackpotEffect();
-
-        }else{
-
-            document.getElementById("result")
-            .textContent="✅ 正解！";
-        }
-
-        updateStats();
-
-        setTimeout(nextQuestion,1000);
-
-    }else{
-
-        wrongCount++;
-
-        document.getElementById("result")
-        .textContent=
-        "❌ 正答: " +
-        (currentDirection==="jp-en"
-            ? currentWord.en
-            : currentWord.jp);
-
-        updateStats();
-    }
-}
-
-function updateStats(){
-
-    document.getElementById("correctCount")
-    .textContent=correctCount;
-
-    document.getElementById("wrongCount")
-    .textContent=wrongCount;
-
-    const total =
-        correctCount + wrongCount;
-
-    const accuracy =
-        total===0
-        ? 0
-        : Math.round(correctCount/total*100);
-
-    document.getElementById("accuracy")
-    .textContent=accuracy;
-}
-
-function togglePartyMode(){
-
-    partyMode=!partyMode;
-
-    if(partyMode){
-        alert("🎰 FEVER MODE ON!");
-    }else{
-        alert("通常モード");
-    }
-}
-
-function jackpotEffect(){
-
-    document.body.classList.add("rainbow");
-
-    setTimeout(()=>{
-        document.body.classList.remove("rainbow");
-    },1500);
-}
-
-document
-.getElementById("answer")
-.addEventListener("keydown",function(event){
-
-    if(event.key==="Enter"){
-        checkAnswer();
-    }
-
-});
-
-nextQuestion();
+        waitingNext = false;
