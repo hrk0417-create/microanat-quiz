@@ -130,7 +130,7 @@ function checkAnswer(){
 
             document.getElementById("result")
             .textContent =
-            "🎰 FEVER!! 🎰 Enterで次へ";
+            "FEVER!! 次へ";
 
             jackpotEffect();
 
@@ -138,7 +138,7 @@ function checkAnswer(){
 
             document.getElementById("result")
             .textContent =
-            "✅ 正解！ Enterで次へ";
+            "✅ 正解！ 次へ";
         }
 
     }else{
@@ -170,7 +170,7 @@ function checkAnswer(){
             : ""
         )
         +
-        " Enterで次へ";
+        " 次へ";
     }
 
     updateStats();
@@ -208,7 +208,7 @@ function togglePartyMode(){
 
     if(partyMode){
 
-        alert("🎰 FEVER MODE ON!");
+        alert("FEVER MODE ON!");
 
     }else{
 
@@ -222,11 +222,11 @@ function toggleReviewMode(){
 
     if(reviewMode){
 
-        alert("🧠 5問後復習 ON");
+        alert("5問後復習 ON");
 
     }else{
 
-        alert("🧠 5問後復習 OFF");
+        alert("5問後復習 OFF");
 
         reviewQueue = [];
     }
