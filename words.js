@@ -85,7 +85,7 @@ const words = [
 { jp: "虹彩", en: "iris" },
 { jp: "毛様体小帯", en: "Zinn's membrane" },
 { jp: "瞳孔散大筋", en: "dilator pupillae muscle" },
-{ jp: "外顆粒層", en: "outer nuclear layer" },
+{ jp: "外顆粒層", en: "outer guranular layer" },
 { jp: "錐状体細胞", en: "cone cell" },
 { jp: "中心窩", en: "fovea centralis" },
 { jp: "マイボーム腺", en: "Meibomian gland" },
